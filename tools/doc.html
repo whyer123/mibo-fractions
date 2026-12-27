@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>作品說明書</title>
+<style>
+@page{size:A4;margin:16mm 16mm 16mm}
+body{font-family:"Noto Sans TC",sans-serif;font-size:12pt;line-height:1.55;color:#1b2333;margin:0}
+h1{font-size:18pt;text-align:center;margin:0 0 2pt}
+.top{text-align:center;color:#666;font-size:10.5pt;margin-bottom:8pt}
+h2{font-size:14pt;border-bottom:1.5px solid #bbb;padding-bottom:2pt;margin:12pt 0 6pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0}
+td,th{border:1px solid #999;padding:4pt 7pt;vertical-align:top;font-size:11.5pt}
+th{background:#eef1f5;width:22%;text-align:center}
+.t3 th{width:auto}
+p{margin:3pt 0}ul,ol{margin:3pt 0;padding-left:18pt}li{margin:1.5pt 0}
+b.k{color:#0C7F78}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:6pt 8pt;margin-top:4pt}
+.shots figure{margin:0;border:1px solid #bbb;padding:3pt;break-inside:avoid}
+.shots img{width:100%;display:block}
+.shots figcaption{font-size:10pt;text-align:center;padding-top:2pt}
+.todo{background:#fff3b0}
+.flow{font-size:11pt;border:1px solid #999;padding:5pt 8pt;background:#f7f9fb}
+</style></head><body>
+<div class="top">115 學年度「AI 數學素養教學新進設計師有獎培育競賽」</div>
+<h1>作品說明書</h1>
+<h2>作品基本資料</h2>
+<table>
+<tr><th>作品名稱</th><td>換我當老師：教 AI 米寶比分數</td></tr>
+<tr><th>適用年級</th><td>國小五年級（四年級下學期學過等值分數後亦可使用）</td></tr>
+<tr><th>使用情境</th><td>☑ 課堂互動學習　☑ 課後自主學習　□ 其他</td></tr>
+<tr><th>活動時長</th><td>一節課（約 30–40 分鐘）；課後重玩單一隻米寶約 15 分鐘</td></tr>
+<tr><th>APP 線上連結</th><td><span class="todo">【待填：公開網址】</span></td></tr>
+<tr><th>使用的 AI 模型</th><td>① 作品內：自行設計之貝氏概念學習模型（於瀏覽器內即時運算，非第三方模型）；② 作品內選用：Google Gemini（預設模型名稱 gemini-2.5-flash，由教師自備金鑰啟用）；③ 開發時：Anthropic Claude（Claude Code，模型代號 claude-fable-5-2）</td></tr>
+</table>
+
+<h2>一、設計理念與目標</h2>
+<p><b>▪ 學習難點：</b>學生比較異分母分數時，常把分子、分母當成兩個獨立的整數來看，而不是看「量」。常見迷思有四種：(1)「分子大的就大」，例如認為 3/8 ＞ 1/2；(2)「分母大的就大」；(3)「分母小的就大」，由單位分數過度類推，例如認為 1/3 ＞ 5/6；(4)「缺的塊數少就大」（差距思考），例如認為 3/4 ＝ 5/6，因為都只缺一塊。這些想法在某些題目會剛好答對，所以一般的練習與對錯回饋不容易讓學生發現自己的想法有問題。</p>
+<p><b>▪ AI 的角色：</b>本作品把角色對調——<b class="k">學生當老師，AI 當學生</b>。AI 機器人「米寶」帶著上述其中一種迷思，學生要診斷它、出反例動搖它、再教它通分。AI 在作品中做三件事：</p>
+<ol>
+<li><b>會被教會的 AI 學生（貝氏概念學習）：</b>米寶的「腦袋」是五種比較方法的機率分布。學生每教一個例子，就依貝氏定理更新，畫面上的長條即時變化。只有「反例」能降低錯誤想法的可信度；錯誤想法被推翻後，米寶還會<b>自己換成另一個尚未被推翻的錯誤想法</b>，學生必須再找新的反例。這個行為不是寫死的劇本，而是模型依學生所給例子推論的結果，所以每位學生的教學過程都不同。</li>
+<li><b>讀懂學生想法的 AI（學生模型）：</b>同一組假設也用來推測學生自己的想法。學生每次判斷「米寶對不對」或回答問題，都會更新學生模型，並在答錯時指出「你的答案和哪一種想法一樣」，最後在成果報告呈現。</li>
+<li><b>為學生選題的 AI（主動學習）：</b>第四關的題目由期望資訊增益最大化選出，也就是挑「最能分辨這位學生用哪一種想法」的題目，達到差異化。</li>
+</ol>
+<p>為何需要 AI：若只用固定題庫，無法對「學生自己出的任何一組分數」即時回應，也無法呈現「想法被例子一步步動搖」的過程。選擇在瀏覽器內運算的機率模型而非雲端大型語言模型作為核心，是因為它<b>不會算錯數學、可解釋、免帳號免金鑰、不傳送學生資料、沒有網路也能上課</b>，適合國小教室。生成式 AI 則保留為選用的加強功能（見第三節）。</p>
+<p><b>▪ 學習目標：</b>學生使用後能夠 (1) 用分數條與通分比較異分母分數，並說明「分母不同表示每一塊大小不同」；(2) 針對一個錯誤的想法舉出反例，並判斷一個說法是「一定對、有時對、一定錯」；(3) 體會 AI 是從例子學習的，例子不夠多樣就會學到偏差的規則。對應課綱學習內容 N-5-4（異分母分數：用約分、擴分處理等值分數並做比較）、N-4-6（等值分數）與學習表現 n-III-4。</p>
+<p><b>▪ 與一般練習程式的不同：</b>一般程式是「出題→作答→對錯」。本作品中學生不是被考的人，而是出題、診斷、舉反例、示範與解釋的人；評量只占最後一小部分，且題目因人而異。</p>
+
+<h2>二、APP 操作說明</h2>
+<p><b>▪ 使用情境：</b>單一 HTML 檔，用瀏覽器開啟即可，平板、Chromebook、電腦與手機皆可操作，不需安裝、不需登入、不需網路。</p>
+<ul>
+<li><b>課堂互動（40 分鐘）：</b>教師投影帶全班做第一關並討論（5 分）→ 兩人一機做第二關，畫面出現「想一想・說一說」時先討論再操作（15 分）→ 請找到「超級反例」（等值分數）的小組分享，全班一起做第三關通分示範（10 分）→ 個人完成第四關與成果報告（10 分）。教學建議內建於右上角「老師專區」。</li>
+<li><b>課後自主學習：</b>學生在家選擇不同迷思的米寶重玩（四隻，難度一到三顆星），進度自動存在該裝置；成果報告可列印或截圖。</li>
+</ul>
+<div class="flow"><b>▪ 學習流程：</b>選一隻米寶 → <b>第一關 觀察診斷</b>：批改米寶的 4 題答案（可開分數條檢查），再推理它的「祕訣」；猜錯時系統指出「若米寶這樣想，第幾題會答成什麼」→ <b>第二關 出反例</b>：學生自訂兩個分數考米寶，米寶依目前最相信的想法作答並說明理由，學生判斷對錯後以分數條驗證；<b>AI 在此介入</b>：更新腦袋長條、換想法、依目前的錯誤想法給三層提示（概念→方向→半個例子）→ <b>第三關 教方法</b>：學生分三步示範通分（選公倍數、擴分、比較），答錯時給針對該步驟的說明；再用文字向米寶解釋「為什麼要通分」，AI 回應並追問 → <b>第四關 換你挑戰</b>：判斷米寶提出的三個「捷徑」是一定對、有時對或一定錯，再回答 4 題 AI 為個人挑選的生活情境題，答錯時指出與哪種迷思相同 → <b>成果報告</b>：米寶上課前後的變化、AI 對學生想法的觀察、帶著走的三句話。</div>
+<p><b>▪ 主要畫面：</b></p>
+<div class="shots">
+<figure><img src="shots/num_1_s1_found.png"><figcaption>圖 1：第一關——批改米寶的答案並診斷出它的迷思，米寶說明自己為何學偏。</figcaption></figure>
+<figure><img src="shots/num_2_s2_reveal0.png"><figcaption>圖 2：第二關——學生出的反例讓米寶答錯，腦袋長條即時更新，米寶換了另一個想法。</figcaption></figure>
+<figure><img src="shots/num_3_s3_badinput.png"><figcaption>圖 3：第三關——學生分步示範通分；擴分填錯時得到針對性的說明。</figcaption></figure>
+<figure><img src="shots/num_3_s3_expl2.png"><figcaption>圖 4：第三關——學生用自己的話解釋為什麼要通分，米寶回應。</figcaption></figure>
+<figure><img src="shots/num_4_s4_item1.png"><figcaption>圖 5：第四關——AI 選題；答錯時指出學生的答案與哪一種迷思相同。</figcaption></figure>
+<figure><img src="shots/num_5_report.png"><figcaption>圖 6：成果報告——米寶上課前後的變化與 AI 對學生想法的觀察。</figcaption></figure>
+</div>
+
+<h2>三、使用的 AI 模型與其他參考資訊來源</h2>
+<table class="t3">
+<tr><th style="width:24%">AI 模型（含版本）</th><th style="width:28%">用途</th><th>使用方式或主要提示詞</th></tr>
+<tr><td>自行設計之貝氏概念學習模型（JavaScript，寫在 HTML 檔內）</td><td>作品內：米寶的學習、學生想法的推測、第四關選題、反例提示</td><td>假設空間為五種比較方法（四種迷思＋通分）。每個例子以貝氏定理更新：與例子相符的假設乘 0.8、不符乘 0.1。選題採期望資訊增益最大化。無提示詞。</td></tr>
+<tr><td>Google Gemini（預設 gemini-2.5-flash，可由教師更改）</td><td>作品內選用：第三關對學生的文字說明給回饋並追問</td><td>預設關閉。教師在「老師專區」輸入自己的金鑰才啟用，金鑰只存在該裝置瀏覽器，未寫入 HTML。提示詞要點：扮演向五年級學生學習的 AI 學生，依說明是否包含「分母不同每塊大小不同」「通分後可比分子」評為 0–2 級，以 60 字內口語回應，不足時以學生身分追問，不談分數以外話題、不問個資。未設定或連線失敗時，自動改用內建的關鍵概念比對回饋。</td></tr>
+<tr><td>Anthropic Claude（Claude Code，claude-fable-5-2）</td><td>開發時：撰寫與測試程式、繪製米寶圖像（SVG）、協助撰寫本說明書</td><td>由作者提出設計需求與修改方向，AI 產生程式碼並以自動化瀏覽器測試四隻米寶的完整流程。</td></tr>
+</table>
+<p><b>▪ 其他參考資訊來源：</b></p>
+<ul>
+<li>教育部（2018）。十二年國民基本教育課程綱要國民中小學暨普通型高級中等學校—數學領域。</li>
+<li>Clarke, D. M., &amp; Roche, A. (2009). Students' fraction comparison strategies as a window into robust understanding and possible pointers for instruction. <i>Educational Studies in Mathematics, 72</i>, 127–138.（差距思考等比較策略）</li>
+<li>Ni, Y., &amp; Zhou, Y.-D. (2005). Teaching and learning fraction and rational numbers: The origins and implications of whole number bias. <i>Educational Psychologist, 40</i>(1), 27–52.（整數偏誤）</li>
+<li>Chase, C. C., Chin, D. B., Oppezzo, M. A., &amp; Schwartz, D. L. (2009). Teachable agents and the protégé effect. <i>Journal of Science Education and Technology, 18</i>, 334–352.（教導代理人）</li>
+<li>素材：作品內所有圖像（米寶、分數條）皆為程式繪製之 SVG，音效由 Web Audio 即時合成，未使用任何第三方圖片、音樂、字型檔或程式套件。</li>
+</ul>
+
+<h2>四、原創與個資聲明</h2>
+<p>本作品為參賽者原創，未侵害或抄襲他人著作，未曾於其他競賽得獎或公開發表，亦未同時報名其他競賽。APP 不要求使用者輸入可識別身分之個人資料（如姓名、學號、身分證字號等）。</p>
+<p>個資保護方式：作品不設帳號、不連接任何伺服器；學習進度與成果報告只儲存在使用者裝置的瀏覽器（localStorage），可用「重新開始」清除。唯一可能對外傳輸的情況是教師主動啟用選用的 Gemini 功能，此時僅傳送學生在第三關輸入的那一段文字說明，畫面並提示不要寫姓名。</p>
+</body></html>
